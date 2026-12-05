@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arda ❤️ Bahar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#f7c6d4;--rose:#e88aa6;--deep:#c4527a;--cream:#fff7f0;--lilac:#e6dcf5;--ink:#5a3446;
+--script:'Pinyon Script','Segoe Script',cursive;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--serif);font-size:1.2rem;color:var(--ink);background:linear-gradient(160deg,var(--cream),#fde8ee 55%,var(--lilac));background-attachment:fixed;overflow-x:hidden;line-height:1.6}
+body.locked{overflow:hidden}
+h1,h2{font-family:var(--script);font-weight:400;color:var(--deep)}
+section{padding:72px 20px;max-width:1100px;margin:0 auto;text-align:center}
+section h2{font-size:clamp(2.4rem,7vw,3.6rem);margin-bottom:8px}
+.sub{opacity:.75;margin-bottom:32px;font-style:italic}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
+.reveal.show{opacity:1;transform:none}
+/* hearts */
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.heart{position:absolute;bottom:-30px;color:var(--rose);opacity:.55;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.spark{position:absolute;width:6px;height:6px;background:#fff;border-radius:50%;box-shadow:0 0 10px 3px #fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.1;transform:scale(.6)}50%{opacity:.9;transform:scale(1.2)}}
+main{position:relative;z-index:2}
+/* intro */
+#intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:radial-gradient(circle at 50% 30%,#fff 0,var(--pink) 60%,var(--lilac));transition:opacity 1.2s,transform 1.2s,visibility 1.2s}
+#intro.gone{opacity:0;transform:scale(1.15);visibility:hidden}
+#intro h1{font-size:clamp(3rem,13vw,6rem);line-height:1.1;animation:pop 1.6s both}
+#intro p{max-width:30ch;margin:20px 0 34px;font-size:1.3rem;animation:pop 1.6s .5s both}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.95)}}
+.btn{font-family:var(--serif);font-size:1.2rem;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--rose),var(--deep));border:0;border-radius:999px;padding:14px 34px;cursor:pointer;box-shadow:0 8px 24px rgba(196,82,122,.35);transition:transform .25s;animation:pop 1.6s 1s both}
+.btn:hover{transform:scale(1.06)}
+.btn:focus-visible,.card:focus-visible,.lb button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+/* hero + counter */
+.hero{min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+.hero h2{font-size:clamp(3.4rem,14vw,7rem)}
+.counter{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.box{background:rgba(255,255,255,.7);border-radius:26px;padding:20px 18px;min-width:96px;box-shadow:0 10px 30px rgba(196,82,122,.15)}
+.box b{display:block;font-size:2.6rem;color:var(--deep);font-weight:600;line-height:1}
+.box span{font-size:1rem;opacity:.8}
+.days{font-size:clamp(4rem,18vw,7rem);color:var(--deep);font-weight:600;line-height:1}
+/* gallery */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px;text-align:left}
+.card{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 12px 32px rgba(196,82,122,.18);cursor:pointer;transition:transform .35s;border:0;padding:0;font:inherit;color:inherit;text-align:left}
+.card:hover{transform:translateY(-6px) rotate(-.6deg)}
+.card .ph{aspect-ratio:4/5;background:linear-gradient(135deg,var(--pink),var(--lilac));overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card p{padding:14px 18px 18px;font-style:italic}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(60,25,45,.88);display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+.lb.open{display:flex}
+.lb img{max-width:92vw;max-height:72vh;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.lb p{color:#fff;margin-top:16px;max-width:36ch;text-align:center;font-style:italic}
+.lb button{position:absolute;background:rgba(255,255,255,.9);border:0;border-radius:50%;width:48px;height:48px;font-size:1.5rem;cursor:pointer;color:var(--deep)}
+.lb .x{top:max(16px,env(safe-area-inset-top));right:16px}.lb .pv{left:12px;top:50%}.lb .nx{right:12px;top:50%}
+/* video */
+.vcard{background:#fff;border-radius:32px;padding:14px;box-shadow:0 16px 44px rgba(196,82,122,.25);max-width:760px;margin:auto}
+.vcard video{width:100%;border-radius:22px;display:block;background:#2a1520}
+/* letter */
+.env{position:relative;width:min(340px,88vw);height:230px;margin:70px auto 0;cursor:pointer;border:0;background:none;font:inherit;display:block}
+.env .body{position:absolute;inset:0;background:linear-gradient(160deg,#fbd3df,var(--rose));border-radius:14px;box-shadow:0 14px 36px rgba(196,82,122,.35);z-index:3;display:flex;align-items:flex-end;justify-content:center;padding-bottom:26px;color:#fff;font-size:1.2rem;font-weight:600;text-shadow:0 1px 6px rgba(120,30,70,.4);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:116px;background:linear-gradient(#f4a9c0,#eb93b0);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:4}
+.env .paper{position:absolute;left:6%;right:6%;top:8px;bottom:10px;background:var(--cream);border-radius:10px;z-index:2;transition:transform 1s .6s}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .paper{transform:translateY(-60px)}
+.env.open .body{z-index:3}
+.letter{max-width:640px;margin:0 auto;background:#fffdf9;border-radius:28px;padding:34px 28px;text-align:left;box-shadow:0 16px 44px rgba(196,82,122,.2);max-height:0;opacity:0;overflow:hidden;padding-top:0;padding-bottom:0;transition:max-height 1.6s ease,opacity 1s,padding 1s,margin 1s}
+.letter.open{max-height:1800px;opacity:1;padding:34px 28px;margin-top:36px}
+.letter h3{font-family:var(--script);font-weight:400;font-size:2.2rem;color:var(--deep);margin-bottom:12px}
+.letter p{margin-bottom:14px}
+.sign{font-family:var(--script);font-size:2rem;color:var(--deep);text-align:right}
+/* footer */
+footer{padding:100px 20px 120px;text-align:center}
+footer h2{font-size:clamp(2.6rem,9vw,4.6rem);line-height:1.2;max-width:14em;margin:auto}
+footer p{font-family:var(--script);font-size:2.2rem;color:var(--rose);margin-top:24px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+
+<div id="hearts" aria-hidden="true"></div>
+
+<div id="intro">
+  <h1>Hoş geldin Bahar❤️</h1>
+  <p>Benim dünyam sensin ama formaliteden dolayı ikimizin dünyası olacak gel bakalım😆😉</p>
+  <button class="btn" id="openBtn">Sürprizi Aç ❤️</button>
+</div>
+
+<main>
+  <section class="hero reveal">
+    <h2>Arda &amp; Bahar</h2>
+    <p class="sub">Birlikte geçen her günümüz güzel(Nazar değmesin)</p>
+    <div class="days" id="days">0</div>
+    <p class="sub" style="margin-top:6px">gündür seninleyim</p>
+    <div class="counter" id="clock"></div>
+  </section>
+
+  <section id="gallery">
+    <h2 class="reveal">Anılarımız</h2>
+    <p class="sub reveal">Her kare anı kokmuyor mu sencede??</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="video">
+    <h2 class="reveal">Bizim Videomuz</h2>
+    <p class="sub reveal">Oynat tuşuna basınca zaman duruyor</p>
+    <div class="vcard reveal">
+      <video id="vid" controls playsinline preload="metadata"></video>
+    </div>
+  </section>
+
+  <section id="letter">
+    <h2 class="reveal">Birde şana şair gibi bir mektup yazdım 💌</h2>
+    <p class="sub reveal">Açmak için zarfa dokun</p>
+    <button class="env" id="env" aria-label="Mektubu aç">
+      <div class="paper"></div><div class="flap"></div><div class="body">Bahar'a özel bir mektup 💌</div>
+    </button>
+    <article class="letter" id="letterBox">
+      <h3>Sevgili Bahar'ım,</h3>
+      <p>Baharım çiçeğim hayatımın anlamı.</p>
+      <p>Bazen kavga etsekte benim seni her zaman çok sevdiğimi biliyorsun,Eminimki sende beni bir o kadar seviyorsundur.</p>
+      <p>Normalde bunu yılbaşı yapıp atacaktım sana ama hayat işte sürprizlerle dolu(özellikle benim gibi biriyle sevgiliysen😂).</p>
+      <p>Hayatımdaki yerini kelimelere sığdırmak çok zor. Sen benim huzurumsun, sığınağımsın, en içten arkadaşım ve en güzel sürprizimsin. Seninle daha iyi biri olmaya çalışıyorum ne kadar beceremesemde.</p>
+      <p>Bazen yanlış yaptığım, seni üzdüğüm zamanlar oluyor biliyorum. Ama sana olan sevgim hiçbir zaman eksilmedi. Her gün seni biraz daha çok seviyorum.</p>
+      <p>İyi ki hayatıma girdin. İyi ki sensin.</p>
+      <p class="sign">Arda</p>
+    </article>
+  </section>
+</main>
+
+<footer class="reveal">
+  <h2>İyi ki varsın Bahar'ım. Seni çok seviyorum. ❤️</h2>
+  <p>Her zaman senin, Arda.</p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotoğraf">
+  <button class="x" id="lbX" aria-label="Kapat">✕</button>
+  <button class="pv" id="lbP" aria-label="Önceki">‹</button>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+  <button class="nx" id="lbN" aria-label="Sonraki">›</button>
+</div>
+
+<script>
+/* ===== KOLAY AYARLAR ===== */
+const relationshipStartDate = "2025-06-25"; // Birlikte olunan tarih (YYYY-MM-DD)
+const MEDIA = "media/";                     // medya klasörü yolu
+const VIDEO_FILE = "bizim-video.mp4";
+const photos = [
+  ["foto1.jpg","Deniz kenarı ve sen vardın huzuru tarif et deseler bu fotografı açarım."],
+  ["foto2.jpg","Gülüşün günümün en güzel anı."],
+  ["foto3.jpg","Yanında olmak evim gibi hissettiriyor."],
+  ["foto4.jpg","o yanakların bal ball😂🥰."],
+  ["foto5.jpg","şu tatlılığa bak hele."],
+  ["foto6.jpg","Bu günde çok soğuktu ama seninle birlikte olduğum her yer cennet."],
+  ["foto7.jpg","Elim belinde sende sonsuza kadar benim kalbimde😘😆."],
+  ["foto8.jpg","Seninle zaman çok hızlı geçiyor."],
+  ["foto9.jpg","Şu güzelliğe baksana nasıl aşık olmayacanki aq."],
+  ["foto10.jpg","Sıradan bir gün, seninle olağanüstü."],
+  
+];
+/* ========================= */
+
+const $ = id => document.getElementById(id);
+
+// Kaydırma animasyonları
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("show"); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+// Gün sayacı
+function tick(){
+  const s = new Date(relationshipStartDate + "T00:00:00"), n = new Date();
+  let ms = Math.max(0, n - s);
+  const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, m = Math.floor(ms/6e4)%60, sec = Math.floor(ms/1e3)%60;
+  $("days").textContent = d;
+  $("clock").innerHTML = [[h,"saat"],[m,"dakika"],[sec,"saniye"]].map(([v,l])=>`<div class="box"><b>${v}</b><span>${l}</span></div>`).join("");
+}
+tick(); setInterval(tick,1000);
+
+// Galeri
+const grid = $("grid");
+const list = photos;
+photos.forEach(([f,c],i)=>{
+  const b = document.createElement("button");
+  b.className = "card reveal";
+  b.innerHTML = `<div class="ph"><img src="${MEDIA+f}" alt="${c}" loading="lazy"></div><p>${c}</p>`;
+  b.onclick = () => openLb(i);
+  grid.appendChild(b); io.observe(b);
+});
+
+// Lightbox
+let cur = 0;
+function show(){ $("lbImg").src = MEDIA + list[cur][0]; $("lbImg").alt = list[cur][1]; $("lbCap").textContent = list[cur][1]; }
+function openLb(i){ cur = i; show(); $("lb").classList.add("open"); }
+function closeLb(){ $("lb").classList.remove("open"); }
+function step(d){ cur = (cur + d + list.length) % list.length; show(); }
+$("lbX").onclick = closeLb; $("lbP").onclick = () => step(-1); $("lbN").onclick = () => step(1);
+$("lb").onclick = e => { if(e.target.id === "lb") closeLb(); };
+document.addEventListener("keydown", e => {
+  if(!$("lb").classList.contains("open")) return;
+  if(e.key === "Escape") closeLb(); if(e.key === "ArrowLeft") step(-1); if(e.key === "ArrowRight") step(1);
+});
+let tx = 0;
+$("lb").addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive:true});
+$("lb").addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - tx; if(Math.abs(dx) > 50) step(dx > 0 ? -1 : 1); });
+
+// Video (otomatik başlamaz)
+$("vid").src = MEDIA + VIDEO_FILE;
+
+// Mektup
+$("env").onclick = () => {
+  $("env").classList.add("open");
+  setTimeout(() => $("letterBox").classList.add("open"), 900);
+};
+
+// Açılış
+$("openBtn").onclick = () => {
+  $("intro").classList.add("gone");
+  document.body.classList.remove("locked");
+  for(let i=0;i<14;i++) setTimeout(spawnHeart, i*90);
+};
+
+// Kalpler ve parıltılar (hafif)
+const hz = $("hearts");
+function spawnHeart(){
+  const h = document.createElement("span");
+  h.className = "heart"; h.textContent = Math.random() > .5 ? "❤" : "♡";
+  h.style.left = Math.random()*100 + "vw";
+  h.style.fontSize = (12 + Math.random()*20) + "px";
+  const t = 8 + Math.random()*8; h.style.animationDuration = t + "s";
+  hz.appendChild(h); setTimeout(() => h.remove(), t*1000);
+}
+setInterval(() => { if(!document.hidden && hz.children.length < 22) spawnHeart(); }, 900);
+for(let i=0;i<14;i++){
+  const s = document.createElement("i"); s.className = "spark";
+  s.style.left = Math.random()*100 + "vw"; s.style.top = Math.random()*100 + "vh";
+  s.style.animationDelay = Math.random()*3 + "s"; hz.appendChild(s);
+}
+
+</script>
+</body>
+</html>
